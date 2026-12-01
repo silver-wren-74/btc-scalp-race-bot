@@ -16,9 +16,14 @@ max drawdown 3.4%; every 240-bar sub-window of dev makes >= 21 trades, median 33
      buy-back notional. This keeps the bot trading in smooth trends where the
      trailing stop never fires, which is what the 20-trade guardrail needs.
   3. DIP SCALP (flat periods). While flat, a 5-bar dip of -8 bps or more buys
-     110 USDC, exited at +30 bps take-profit, -15 bps stop, or after 10 bars,
+     110 USDC, exited at +26 bps take-profit, -19 bps stop, or after 10 bars,
      at most one scalp per 6 bars. Small, cheap, and it keeps trade count up in
-     flat/down windows where the core never enters.
+     flat/down windows where the core never enters. The TP/SL are measured
+     against the position's cost basis, which sits ~4 bps above the fill price
+     once the 4 bps buy fee is included, so +26/-19 on cost matches the
+     +30/-15 levels the parameter sweep found on fill price; using the raw
+     +30/-15 against cost would make the real take-profit ~4 bps late and the
+     real stop ~4 bps early, which cost about $10 of dev PnL.
 
 Everything is integer arithmetic on the protocol's raw units (price scale 5,
 qty scale 8, quote scale 6) so the bot is byte-for-byte deterministic: no clock,
@@ -51,8 +56,8 @@ SLICE_COOLDOWN = 5                  # at most one slice action per 5 bars
 
 # Dip scalp (while flat).
 SCALP_DIP_BPS = -8                  # buy 110 USDC when the 5-bar return hits -8 bps
-SCALP_TP_BPS = 30                   # take profit
-SCALP_SL_BPS = 15                   # stop loss
+SCALP_TP_BPS = 26                   # take profit, measured against cost basis
+SCALP_SL_BPS = 19                   # stop loss, measured against cost basis
 SCALP_HOLD_BARS = 10                # max hold
 SCALP_COOLDOWN = 6                  # at most one scalp per 6 bars
 
