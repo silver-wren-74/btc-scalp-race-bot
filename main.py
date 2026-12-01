@@ -1,7 +1,8 @@
 """BTC scalp race bot for make.fun competition btc-race-4h-20261201-1000.
 
-Strategy (validated on the published 24h dev window: net PnL +$12.97, 188 trades,
-max drawdown 3.4%; every 240-bar sub-window of dev makes >= 21 trades, median 33):
+Strategy (validated by the kit's grade-local on the published 24h dev window:
+net PnL +$3.23, 188 trades, max drawdown 4.15%; every 240-bar sub-window of
+dev makes >= 21 trades, median 33):
 
   1. CORE TREND RIDE (the money-maker). When the 10-bar return is positive and the
      close makes a new 5-bar high, buy the full cash balance in up to 10 chunks of
